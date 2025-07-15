@@ -1,0 +1,60 @@
+---
+import TIL from './TIL.astro';
+import { getCollection } from 'astro:content';
+
+// Get all TIL entries
+const tilEntries = await getCollection('tils');
+
+// Sort by date (newest first) and transform the data
+const tils = tilEntries
+  .map(entry => entry.data)
+  .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+// If no TILs yet, show sample data
+const displayTils = tils.length > 0 ? tils : [
+  {
+    date: '2025-07-15',
+    entries: [
+      {
+        time: '2:34 PM',
+        content: 'Your first TIL will appear here! Use the Tana webhook to add entries.',
+        tags: ['getting-started'],
+        source: 'TIL System'
+      }
+    ]
+  }
+];
+
+// Helper to format date
+const formatDate = (dateStr: string) => {
+  const date = new Date(dateStr);
+  const today = new Date();
+  const yesterday = new Date(today);
+  yesterday.setDate(yesterday.getDate() - 1);
+  
+  if (date.toDateString() === today.toDateString()) return 'Today';
+  if (date.toDateString() === yesterday.toDateString()) return 'Yesterday';
+  
+  return date.toLocaleDateString('en-US', { 
+    weekday: 'long', 
+    year: 'numeric', 
+    month: 'long', 
+    day: 'numeric' 
+  });
+};
+---
+
+<div class="space-y-8">
+  {displayTils.map(day => (
+    <section>
+      <h2 class="text-lg font-semibold text-gray-700 mb-4 sticky top-0 bg-gray-50 py-2">
+        {formatDate(day.date)}
+      </h2>
+      <div>
+        {day.entries.map(entry => (
+          <TIL {...entry} />
+        ))}
+      </div>
+    </section>
+  ))}
+</div>

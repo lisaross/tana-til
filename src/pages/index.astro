@@ -1,16 +1,21 @@
 ---
-
+import Layout from '../layouts/Layout.astro';
+import Timeline from '../components/Timeline.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+  <div class="max-w-2xl mx-auto px-4 py-8">
+    <header class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-900 mb-2">Today I Learned</h1>
+      <p class="text-gray-600">Quick insights and discoveries from my daily learning journey</p>
+    </header>
+    
+    <main>
+      <Timeline />
+    </main>
+    
+    <footer class="mt-12 text-center text-sm text-gray-500">
+      <p>Powered by Tana + Astro</p>
+    </footer>
+  </div>
+</Layout>

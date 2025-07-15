@@ -1,0 +1,11 @@
+{
+  "date": "2025-07-15",
+  "entries": [
+    {
+      "time": "9:45 AM",
+      "content": "Cloudflare Functions can handle webhooks directly without needing a separate server. Perfect for lightweight integrations!",
+      "tags": ["cloudflare", "serverless", "webhooks"],
+      "source": "Building this project"
+    }
+  ]
+}
